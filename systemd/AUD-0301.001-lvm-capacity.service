@@ -1,0 +1,22 @@
+[Unit]
+Description=AUD-0301.001 Audits LVM volume group free-space thresholds and logical volume active states.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+SyslogIdentifier=AUD-0301.001
+EnvironmentFile=-/etc/default/AUD-0301.001-lvm-capacity
+ExecStart=/usr/local/sbin/AUD-0301.001-lvm-capacity.sh
+User=root
+Group=root
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/run/lvm /var/log/AUD-0301.001 /var/lib/AUD-0301.001
+NoNewPrivileges=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+{
+  "id": "AUD-0301.001",
+  "name": "lvm-capacity",
+  "submodule_dir": "submodules/AUD-0301.001-lvm-capacity",
+  "repository": "https://github.com/Kdacones94/AUD-0301.001-lvm-capacity.git",
+  "superproject": "https://github.com/Kdacones94/Debian-Systemd-Example-Services.git",
+  "category": "Storage & Filesystems",
+  "action": "Audit",
+  "subsystem": "03",
+  "task": "01",
+  "variant": "001",
+  "dependencies": [
+    "lvm2",
+    "gawk",
+    "coreutils",
+    "systemd"
+  ],
+  "os": "Debian 13 (Trixie)",
+  "version": "1.0.0",
+  "safe_dry_run": true
+}
