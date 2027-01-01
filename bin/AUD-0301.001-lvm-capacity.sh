@@ -7,12 +7,13 @@
 # Description: Audits LVM volume group free-space thresholds and logical volume active states.
 # Safe-DryRun: Yes (--dry-run supported)
 
-set -euo pipefail
+set -Eeuo pipefail
 IFS=$'\n\t'
 
 # --- Readonly Variables ---
 readonly SCRIPT_ID="AUD-0301.001"
 readonly ENV_FILE="/etc/default/AUD-0301.001-lvm-capacity"
+# shellcheck disable=SC2034 # Metadata constant retained for package inventory
 readonly REQUIRED_PACKAGES=(lvm2 gawk coreutils systemd)
 
 # --- Global Variables ---
